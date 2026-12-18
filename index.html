@@ -87,12 +87,12 @@
 
     .intro {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 330px;
+      grid-template-columns: minmax(0, 1fr) 220px;
       grid-template-areas:
         "eyebrow ."
         "name photo"
         "copy photo";
-      column-gap: 64px;
+      column-gap: 48px;
       align-items: start;
       max-width: 100%;
     }
@@ -113,7 +113,7 @@
 
     h1 {
       grid-area: name;
-      margin: 0 0 24px;
+      margin: 0 0 22px;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(44px, 6vw, 72px);
       font-weight: 500;
@@ -124,9 +124,9 @@
     .profile-photo {
       grid-area: photo;
       display: block;
-      width: 330px;
+      width: 220px;
       aspect-ratio: 1 / 1;
-      margin: 0;
+      margin: 18px 0 0;
       object-fit: cover;
       object-position: center;
       border-radius: 4px;
@@ -279,7 +279,6 @@
           "name name"
           "copy photo";
         column-gap: 24px;
-        row-gap: 0;
       }
 
       h1 {
@@ -289,7 +288,7 @@
 
       .profile-photo {
         width: 180px;
-        margin-top: 4px;
+        margin-top: 8px;
       }
 
       .lead {
