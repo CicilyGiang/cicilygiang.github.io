@@ -1,93 +1,436 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Name</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="favicon.ico" type="image/x-icon">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Your Name — Your title and affiliation. Brief description of your research.">
-<meta property="og:title" content="Your Name — Researcher">
-<meta property="og:description" content="Your Name — Your title and affiliation.">
-<meta property="og:image" content="https://yourusername.github.io/assets/images/photo.jpg">
-<meta property="og:type" content="website">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Khánh Chi Giang | Data Science, Finance &amp; Analytics</title>
+  <meta name="description" content="Khánh Chi Giang is a first-year Master's student at the University of Sydney, interested in data science, financial analytics, and data-driven decision-making.">
+  <meta name="theme-color" content="#ffffff">
+
+  <style>
+    :root {
+      --ink: #20252b;
+      --muted: #5e6873;
+      --faint: #78828c;
+      --line: #e5e8eb;
+      --accent: #8b3a2b;
+      --paper: #ffffff;
+      --max-width: 900px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      width: min(var(--max-width), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 27px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    main {
+      padding: 76px 0 50px;
+    }
+
+    .intro {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      color: var(--ink);
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(40px, 7vw, 62px);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1.08;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 0;
+      color: #39434d;
+      font-size: 19px;
+      line-height: 1.75;
+    }
+
+    .intro-copy {
+      max-width: 740px;
+      margin-top: 18px;
+      color: var(--muted);
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 19px;
+      margin-top: 26px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    section {
+      padding: 42px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-title {
+      margin: 0 0 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .section-intro {
+      max-width: 740px;
+      margin: -6px 0 22px;
+      color: var(--muted);
+    }
+
+    .education-item,
+    .experience-item,
+    .project-item {
+      padding: 17px 0;
+      border-top: 1px solid #eef0f2;
+    }
+
+    .education-item:first-of-type,
+    .experience-item:first-of-type,
+    .project-item:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .item-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 18px;
+    }
+
+    .item-heading h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .item-date {
+      color: var(--faint);
+      font-size: 13px;
+    }
+
+    .item-subtitle {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .item-description {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .interest-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .interest-list li {
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      color: #46515c;
+      font-size: 13px;
+    }
+
+    .contact-copy {
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 22px 0 34px;
+      border-top: 1px solid var(--line);
+      color: var(--faint);
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 36px, var(--max-width));
+      }
+
+      header {
+        padding: 20px 0;
+      }
+
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav {
+        gap: 14px;
+      }
+
+      main {
+        padding-top: 54px;
+      }
+
+      .lead {
+        font-size: 17px;
+      }
+
+      section {
+        padding: 34px 0;
+      }
+    }
+  </style>
 </head>
+
 <body>
-
-<nav id="nav"><div class="nav-inner">
-  <a class="nav-brand" href="index.html">Your Name</a>
-  <ul class="nav-links">
-    <li><a href="index.html" class="active">Bio</a></li>
-    <li><a href="background.html">Background</a></li>
-    <li><a href="publications.html">Publications</a></li>
-    <li><a href="teaching.html">Teaching</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="resources.html">Resources</a></li>
-  </ul>
-<button class="nav-toggle" aria-label="Menu" onclick="this.classList.toggle('open');this.previousElementSibling.classList.toggle('open')"><span></span></button></div></nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-text">
-    <div class="hero-greeting">Hello, I'm —</div>
-    <h1>First <em>Last</em></h1>
-    <p class="hero-bio">I am a Ph.D. student / Assistant Professor in [Your Field] at [Your University]. My research focuses on <span style="color:var(--red)">[your core research interest]</span>. Before entering academia, I [brief background].</p>
-    <p class="hero-bio" style="margin-top:12px">My work draws on [methods/approaches] to address [research questions]. <span style="color:var(--red)">Add a sentence that captures your research philosophy or motivation.</span></p>
-    <div class="hero-actions">
-      <a href="assets/docs/CV.pdf" class="btn-main" target="_blank">Download CV</a>
-      <a href="https://scholar.google.com/citations?user=YOURID" class="btn-link" target="_blank">Google Scholar ↗</a>
-      <a href="https://www.linkedin.com/in/yourprofile/" class="btn-link" target="_blank">LinkedIn ↗</a>
+  <header>
+    <div class="page header-inner">
+      <a class="brand" href="#">Khánh Chi Giang</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#interests">Research interests</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-  </div>
-  <div class="hero-photo">
-    <div class="photo-frame">
-      <div class="photo-img"><img src="assets/images/photo.jpg" alt="Your Name" style="width:100%;height:100%;object-fit:cover"></div>
-      <div class="photo-label" style="font-family:var(--hand);font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink-faded);padding-top:12px">Your motto or tagline.</div>
+  </header>
+
+  <main class="page">
+    <div class="intro" id="about">
+      <p class="eyebrow">Data Science · Finance · Analytics</p>
+      <h1>Khánh Chi Giang</h1>
+      <p class="lead">
+        I am a first-year Master of Computer Science student specialising in
+        Data Science and Artificial Intelligence at the University of Sydney.
+        With a background in finance, I am interested in applying data-driven
+        methods to financial and business questions.
+      </p>
+      <p class="intro-copy">
+        My current interests include financial analytics, market research, and
+        data-informed decision-making. Through academic projects and
+        professional experience, I have worked with financial and market data
+        using Python, SQL, R, SPSS, and Power BI. I am currently developing my
+        research interests at the intersection of data science, finance, and
+        business strategy.
+      </p>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/khanhchigiang/"
+           target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="mailto:khanhchigiang.stu@gmail.com">Email</a>
+      </div>
     </div>
-    <!-- EDUCATION under photo -->
-    <div style="margin-top:20px">
-      <div style="font-family:var(--sans);font-size:9px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Education</div>
-      <div style="margin-bottom:10px"><div style="font-family:var(--display);font-size:15px;font-weight:500;color:var(--ink);line-height:1.3">University One</div><div style="font-family:var(--sans);font-size:10px;color:var(--ink-ghost)">Ph.D. Your Field · 2024–2028</div></div>
-      <div style="margin-bottom:10px"><div style="font-family:var(--display);font-size:15px;font-weight:500;color:var(--ink);line-height:1.3">University Two</div><div style="font-family:var(--sans);font-size:10px;color:var(--ink-ghost)">M.S. Your Field · 2022–2024</div></div>
-      <div><div style="font-family:var(--display);font-size:15px;font-weight:500;color:var(--ink);line-height:1.3">University Three</div><div style="font-family:var(--sans);font-size:10px;color:var(--ink-ghost)">B.S. Your Field · 2018–2022</div></div>
-    </div>
-  </div>
-</section>
 
-<!-- RESEARCH -->
-<section class="wrap sect fade">
-  <div class="section-label">Research</div>
-  <div class="r-grid">
-    <div class="r-cell"><h3>Research Area 1</h3><p>Brief description of your first research area and its significance.</p><div class="r-tag">→ keyword</div></div>
-    <div class="r-cell"><h3>Research Area 2</h3><p>Brief description of your second research area and what questions you explore.</p><div class="r-tag">→ keyword</div></div>
-    <div class="r-cell"><h3>Research Area 3</h3><p>Brief description of your third research area and its impact.</p><div class="r-tag">→ keyword</div></div>
-  </div>
-</section>
+    <section id="education">
+      <h2 class="section-title">Education</h2>
 
-<!-- NEWS -->
-<section class="news"><div class="news-inner fade">
-  <div class="news-label">Latest News</div>
-  <div class="news-row"><div class="news-dt">Mon 2026</div><div class="news-dd"><strong>Your achievement</strong> — Description of a recent accomplishment or publication.</div></div>
-  <div class="news-row"><div class="news-dt">Mon 2025</div><div class="news-dd">Presented at <strong>Conference Name</strong> — Topic of your presentation.</div></div>
-  <div class="news-row"><div class="news-dt">Mon 2025</div><div class="news-dd">Received <strong>Award Name</strong> — Brief description of the award.</div></div>
-</div></section>
+      <div class="education-item">
+        <div class="item-heading">
+          <h3>The University of Sydney</h3>
+          <span class="item-date">2026–2027</span>
+        </div>
+        <p class="item-subtitle">
+          Master of Computer Science — Data Science and Artificial Intelligence
+        </p>
+      </div>
 
-<footer>
-  <div class="foot-l">© 2026 Your Name</div>
-  <div class="foot-r">
-    <a href="https://scholar.google.com/citations?user=YOURID" target="_blank">Scholar</a>
-    <a href="https://www.linkedin.com/in/yourprofile/" target="_blank">LinkedIn</a>
-  </div>
-</footer>
+      <div class="education-item">
+        <div class="item-heading">
+          <h3>The University of Melbourne</h3>
+          <span class="item-date">2023–2026</span>
+        </div>
+        <p class="item-subtitle">Bachelor of Commerce — Finance</p>
+      </div>
+    </section>
 
-<script>
-window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40));
-const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.1});
-document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
-const b=document.querySelector('.btt');window.addEventListener('scroll',()=>{if(b)b.classList.toggle('show',window.scrollY>300)});
-</script>
-<button class="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+    <section id="interests">
+      <h2 class="section-title">Research Interests</h2>
+      <p class="section-intro">
+        I am interested in using statistical and computational approaches to
+        investigate practical questions in finance, markets, and business.
+        These are developing interests that I hope to explore further through
+        graduate study and research.
+      </p>
+      <ul class="interest-list">
+        <li>Financial analytics</li>
+        <li>Data-driven decision-making</li>
+        <li>Market research</li>
+        <li>Business strategy</li>
+        <li>Applied statistics</li>
+      </ul>
+    </section>
+
+    <section id="experience">
+      <h2 class="section-title">Selected Projects &amp; Experience</h2>
+
+      <div class="project-item">
+        <div class="item-heading">
+          <h3>Macro Research Intern</h3>
+          <span class="item-date">Dec 2024 – Jan 2025</span>
+        </div>
+        <p class="item-subtitle">
+          Ho Chi Minh City Securities Corporation (HSC)
+        </p>
+        <p class="item-description">
+          Supported the Macro Research team by collecting, organizing, and
+          updating fixed-income and money-market data, including government
+          and corporate bonds, interbank rates, and open market operations.
+        </p>
+      </div>
+
+      <div class="project-item">
+        <div class="item-heading">
+          <h3>Research on Melbourne Residential Property Prices</h3>
+          <span class="item-date">Mar – May 2024</span>
+        </div>
+        <p class="item-subtitle">University of Melbourne academic project</p>
+        <p class="item-description">
+          Analyzed a dataset of nearly 5,000 observations to examine factors
+          associated with residential property prices in Melbourne. Built and
+          assessed a statistical model using R, including F-tests, White tests,
+          and RESET tests.
+        </p>
+      </div>
+
+      <div class="project-item">
+        <div class="item-heading">
+          <h3>Consumer Research: Reebok Market Share</h3>
+          <span class="item-date">Mar – May 2024</span>
+        </div>
+        <p class="item-subtitle">University of Melbourne academic project</p>
+        <p class="item-description">
+          Conducted secondary research and in-depth interviews to explore
+          consumer perspectives on Reebok. Used SPSS for hypothesis testing
+          and analysis of factors relevant to the research question.
+        </p>
+      </div>
+
+      <div class="project-item">
+        <div class="item-heading">
+          <h3>Intern, Legal Department</h3>
+          <span class="item-date">Jun – Jul 2024</span>
+        </div>
+        <p class="item-subtitle">L’Oréal · Hanoi, Vietnam</p>
+        <p class="item-description">
+          Prepared market analysis reports on imported cosmetics in Vietnam,
+          reviewing product announcements and related regulatory information.
+        </p>
+      </div>
+
+      <div class="project-item">
+        <div class="item-heading">
+          <h3>Administration Department Intern</h3>
+          <span class="item-date">Jun – Jul 2024</span>
+        </div>
+        <p class="item-subtitle">
+          Eastern Medical Equipment · Hanoi, Vietnam
+        </p>
+        <p class="item-description">
+          Worked with financial reports and supported the preparation and
+          revision of annual reporting materials using Power BI.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Tools &amp; Methods</h2>
+      <p class="section-intro">
+        Python · SQL · R · SPSS · Power BI · Statistical analysis · Market research
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="contact-copy">
+        For academic or professional enquiries, please reach out by
+        <a href="mailto:khanhchigiang.stu@gmail.com">email</a> or connect with me on
+        <a href="https://www.linkedin.com/in/khanhchigiang/"
+           target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page">© 2026 Khánh Chi Giang</div>
+  </footer>
 </body>
 </html>
