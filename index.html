@@ -18,9 +18,13 @@
       --max-width: 900px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
@@ -37,7 +41,9 @@
       text-decoration: none;
     }
 
-    a:hover { text-decoration: underline; }
+    a:hover {
+      text-decoration: underline;
+    }
 
     .page {
       width: min(var(--max-width), calc(100% - 48px));
@@ -75,13 +81,23 @@
       font-size: 13px;
     }
 
-    main { padding: 76px 0 50px; }
+    main {
+      padding: 76px 0 50px;
+    }
 
     .intro {
-      max-width: 760px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 220px;
+      grid-template-areas:
+        "eyebrow photo"
+        "copy photo";
+      column-gap: 48px;
+      align-items: start;
+      max-width: 100%;
     }
 
     .eyebrow {
+      grid-area: eyebrow;
       margin: 0 0 14px;
       color: var(--accent);
       font-size: 12px;
@@ -90,7 +106,24 @@
       text-transform: uppercase;
     }
 
-    h1, h2, h3 { color: var(--ink); }
+    .profile-photo {
+      grid-area: photo;
+      display: block;
+      width: 220px;
+      aspect-ratio: 1 / 1;
+      margin: 0;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 4px;
+    }
+
+    .intro-content {
+      grid-area: copy;
+    }
+
+    h1, h2, h3 {
+      color: var(--ink);
+    }
 
     h1 {
       margin: 0 0 20px;
@@ -99,16 +132,6 @@
       font-weight: 500;
       letter-spacing: -0.045em;
       line-height: 1.08;
-    }
-
-    .profile-photo {
-      display: block;
-      width: 220px;
-      aspect-ratio: 1 / 1;
-      margin: 0 0 24px;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 4px;
     }
 
     .lead {
@@ -213,7 +236,9 @@
       font-size: 13px;
     }
 
-    .contact-copy { color: var(--muted); }
+    .contact-copy {
+      color: var(--muted);
+    }
 
     footer {
       padding: 22px 0 34px;
@@ -223,8 +248,13 @@
     }
 
     @media (max-width: 640px) {
-      .page { width: min(100% - 36px, var(--max-width)); }
-      header { padding: 20px 0; }
+      .page {
+        width: min(100% - 36px, var(--max-width));
+      }
+
+      header {
+        padding: 20px 0;
+      }
 
       .header-inner {
         align-items: flex-start;
@@ -232,12 +262,34 @@
         gap: 12px;
       }
 
-      nav { gap: 14px; }
-      main { padding-top: 54px; }
-      .lead { font-size: 17px; }
-      section { padding: 34px 0; }
+      nav {
+        gap: 14px;
+      }
 
-      .profile-photo { width: 180px; }
+      main {
+        padding-top: 54px;
+      }
+
+      .intro {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "eyebrow"
+          "photo"
+          "copy";
+        row-gap: 22px;
+      }
+
+      .profile-photo {
+        width: 180px;
+      }
+
+      .lead {
+        font-size: 17px;
+      }
+
+      section {
+        padding: 34px 0;
+      }
     }
   </style>
 </head>
@@ -266,28 +318,30 @@
         alt="Portrait of Khanh Chi Giang"
       >
 
-      <h1>Khanh Chi Giang</h1>
+      <div class="intro-content">
+        <h1>Khanh Chi Giang</h1>
 
-      <p class="lead">
-        I am a first-year Master of Computer Science student specialising in
-        Data Science and Artificial Intelligence at the University of Sydney.
-        With a background in finance, I am interested in applying data-driven
-        methods to financial and business questions.
-      </p>
+        <p class="lead">
+          I am a first-year Master of Computer Science student specialising in
+          Data Science and Artificial Intelligence at the University of Sydney.
+          With a background in finance, I am interested in applying data-driven
+          methods to financial and business questions.
+        </p>
 
-      <p class="intro-copy">
-        My current interests include financial analytics, market research, and
-        data-informed decision-making. Through academic projects and
-        professional experience, I have worked with financial and market data
-        using Python, SQL, R, SPSS, and Power BI. I am currently developing my
-        research interests at the intersection of data science, finance, and
-        business strategy.
-      </p>
+        <p class="intro-copy">
+          My current interests include financial analytics, market research,
+          and data-informed decision-making. Through academic projects and
+          professional experience, I have worked with financial and market data
+          using Python, SQL, R, SPSS, and Power BI. I am currently developing
+          my research interests at the intersection of data science, finance,
+          and business strategy.
+        </p>
 
-      <div class="links">
-        <a href="https://www.linkedin.com/in/khanhchigiang/"
-           target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="mailto:khanhchigiang.stu@gmail.com">Email</a>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/khanhchigiang/"
+             target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="mailto:khanhchigiang.stu@gmail.com">Email</a>
+        </div>
       </div>
     </div>
 
