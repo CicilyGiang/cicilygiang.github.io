@@ -87,12 +87,12 @@
 
     .intro {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 180px;
+      grid-template-columns: minmax(0, 1fr) 150px;
       grid-template-areas:
         "eyebrow ."
-        "name photo"
+        "name name"
         "copy photo";
-      column-gap: 48px;
+      column-gap: 34px;
       align-items: start;
       max-width: 100%;
     }
@@ -124,9 +124,9 @@
     .profile-photo {
       grid-area: photo;
       display: block;
-      width: 180px;
-      height: 180px;
-      margin: 18px 0 0;
+      width: 150px;
+      height: 150px;
+      margin: 10px 0 0;
       object-fit: cover;
       object-position: center;
       border-radius: 4px;
@@ -273,7 +273,7 @@
       }
 
       .intro {
-        grid-template-columns: minmax(0, 1fr) 150px;
+        grid-template-columns: minmax(0, 1fr) 130px;
         grid-template-areas:
           "eyebrow eyebrow"
           "name name"
@@ -287,8 +287,8 @@
       }
 
       .profile-photo {
-        width: 150px;
-        height: 150px;
+        width: 130px;
+        height: 130px;
         margin-top: 8px;
       }
 
